@@ -1,79 +1,208 @@
 
 {% extends 'base.html' %}
 
+{% block styles %}
+<style>
+    .pagina-container {
+        max-width: 1100px;
+        margin: 30px auto;
+    }
+
+    .pagina-container h1 {
+        color: #2563eb;
+        margin-bottom: 20px;
+    }
+
+    .secao {
+        background: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .Tabela-livro {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    .Tabela-livro th {
+        background: #2563eb;
+        color: white;
+        padding: 13px;
+        text-align: left;
+    }
+
+    .Tabela-livro td {
+        padding: 13px;
+        border-bottom: 1px solid #e5e7eb;
+        color: #444;
+    }
+
+    .Tabela-livro tr:hover {
+        background: #f4f6f9;
+    }
+
+    .Tabela-livro a,
+    .autor {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    .Tabela-livro a:hover,
+    .autor:hover {
+        text-decoration: underline;
+    }
+
+    .disponivel {
+        color: #16a34a;
+        font-weight: bold;
+    }
+
+    .indisponivel {
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    .acoes {
+        display: flex;
+        gap: 12px;
+    }
+
+    .botao {
+        display: inline-block;
+        padding: 11px 18px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 7px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .botao:hover {
+        background: #1d4ed8;
+    }
+
+    .lista-autores {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .autor {
+        background: #eff6ff;
+        padding: 9px 14px;
+        border-radius: 7px;
+        font-weight: bold;
+    }
+
+    .tabela-responsiva {
+        overflow-x: auto;
+    }
+
+    @media (max-width: 600px) {
+        .secao {
+            padding: 15px;
+        }
+
+        .Tabela-livro {
+            min-width: 650px;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 
-    <h1>Listar Livros</h1>
+<div class="pagina-container">
 
-    <a href="{% url 'sobre' %}">Sobre a Biblioteca</a>
+    <section class="secao">
 
-    <table class="Tabela-livro">
+        <h1>Listar Livros</h1>
 
-        <tr>
-            <th>Título</th>
-            <th>Autor</th>
-            <th>Ano de Publicação</th>
-            <th>Status</th>
-            <th>Ações</th>
-        </tr>
+        <div class="tabela-responsiva">
+            <table class="Tabela-livro">
 
-        {% for livro in livros %}
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Ano de Publicação</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
 
-        <tr>
-            <td>{{ livro.titulo }}</td>
+                {% for livro in livros %}
 
-            <td>
-                {% for autor in livro.autores.all %}
-                    <a href="{% url 'autor' autor.id %}">
-                        {{ autor.nome }}
-                    </a>
+                <tr>
+                    <td>{{ livro.titulo }}</td>
 
-                    {% if not forloop.last %}, {% endif %}
+                    <td>
+                        {% for autor in livro.autores.all %}
+                            <a href="{% url 'autor' autor.id %}">
+                                {{ autor.nome }}
+                            </a>
+                            {% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </td>
+
+                    <td>{{ livro.ano_publicacao }}</td>
+
+                    <td>
+                        {% if livro.disponivel %}
+                            <span class="disponivel">Disponível</span>
+                        {% else %}
+                            <span class="indisponivel">Indisponível</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="acoes">
+                            <a href="{% url 'editar_livro' livro.id %}">Editar</a>
+                            <a href="{% url 'excluir_livro' livro.id %}">Excluir</a>
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5">Nenhum livro cadastrado.</td>
+                </tr>
+
                 {% endfor %}
-            </td>
 
-            <td>{{ livro.ano_publicacao }}</td>
+            </table>
+        </div>
 
-            <td>
-                {% if livro.disponivel %}
-                    Disponível
-                {% else %}
-                    Indisponível
-                {% endif %}
-            </td>
-
-            <td>
-                <a href="{% url 'editar_livro' livro.id %}">Editar</a>
-                <a href="{% url 'excluir_livro' livro.id %}">Excluir</a>
-            </td>
-        </tr>
-
-        {% empty %}
-
-        <tr>
-            <td colspan="5">Nenhum livro cadastrado.</td>
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-    <a class="botao" href="{% url 'novo_livro' %}">
-        Cadastrar Novo Livro
-    </a>
-
-    <h1>Lista de Autores</h1>
-
-    {% for autor in autores %}
-        <a class="autor" href="{% url 'autor' autor.id %}">
-            {{ autor.nome }}
+        <a class="botao" href="{% url 'novo_livro' %}">
+            + Cadastrar Novo Livro
         </a>
-    {% empty %}
-        <p>Nenhum autor cadastrado.</p>
-    {% endfor %}
 
-    <a class="botao" href="{% url 'cadastro_autor' %}">
-        Cadastrar Novo Autor
-    </a>
+    </section>
+
+    <section class="secao">
+
+        <h1>Lista de Autores</h1>
+
+        <div class="lista-autores">
+            {% for autor in autores %}
+                <a class="autor" href="{% url 'autor' autor.id %}">
+                    {{ autor.nome }}
+                </a>
+            {% empty %}
+                <p>Nenhum autor cadastrado.</p>
+            {% endfor %}
+        </div>
+
+        <a class="botao" href="{% url 'cadastro_autor' %}">
+            + Cadastrar Novo Autor
+        </a>
+
+    </section>
+
+</div>
 
 {% endblock %}

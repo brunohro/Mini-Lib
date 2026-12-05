@@ -1,26 +1,101 @@
+
 {% extends 'base.html' %}
 
-{% block content %}
-    <div>
-        <h1>{{ autor.nome }}</h1>
+{% block styles %}
+<style>
+    .autor-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
 
+    .autor-container h1 {
+        color: #2563eb;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .autor-container h2 {
+        color: #333;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 8px;
+    }
+
+    .autor-info {
+        background: #f4f6f9;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .autor-info p {
+        margin: 8px 0;
+        color: #444;
+    }
+
+    .lista-livros {
+        list-style: none;
+        padding: 0;
+    }
+
+    .lista-livros li {
+        background: #f4f6f9;
+        padding: 12px 15px;
+        margin-bottom: 8px;
+        border-radius: 7px;
+        color: #333;
+    }
+
+    .lista-livros li:before {
+        content: "📖 ";
+    }
+
+    .autor-container .voltar {
+        display: block;
+        text-align: center;
+        margin-top: 25px;
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .autor-container .voltar:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="autor-container">
+
+    <h1>{{ autor.nome }}</h1>
+
+    <div class="autor-info">
         <p>
             <strong>Nacionalidade:</strong>
             {{ autor.nacionalidade }}
         </p>
-
-        <h2>Livros</h2>
-
-        <ul>
-            {% for livro in autor.livros.all %}
-                <li>{{ livro.titulo }}</li>
-            {% empty %}
-                <li>Este autor não possui livros cadastrados.</li>
-            {% endfor %}
-        </ul>
-
-        <a class="voltar" href="{% url 'listar_livros' %}">
-            Voltar para livros
-        </a>
     </div>
+
+    <h2>Livros</h2>
+
+    <ul class="lista-livros">
+        {% for livro in autor.livros.all %}
+            <li>{{ livro.titulo }}</li>
+        {% empty %}
+            <li>Este autor não possui livros cadastrados.</li>
+        {% endfor %}
+    </ul>
+
+    <a class="voltar" href="{% url 'listar_livros' %}">
+        Voltar para livros
+    </a>
+
+</div>
+
 {% endblock %}

@@ -1,13 +1,90 @@
+
 {% extends 'base.html' %}
 
+{% block styles %}
+<style>
+    .sobre-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 35px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .sobre-container h1 {
+        color: #2563eb;
+        margin-bottom: 30px;
+    }
+
+    .estatisticas {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    .estatistica {
+        flex: 1;
+        min-width: 180px;
+        padding: 20px;
+        background: #eff6ff;
+        border-radius: 10px;
+    }
+
+    .estatistica h2 {
+        color: #2563eb;
+        font-size: 30px;
+        margin: 0 0 8px;
+    }
+
+    .estatistica p {
+        color: #555;
+        margin: 0;
+    }
+
+    .sobre-container .voltar {
+        display: inline-block;
+        padding: 11px 18px;
+        background: #2563eb;
+        color: white;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .sobre-container .voltar:hover {
+        background: #1d4ed8;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div>
-   <h1>Sobre a Biblioteca</h1>
 
-    <p>Total de livros: {{ total_livros }}</p>
+<div class="sobre-container">
 
-    <p>Livros disponíveis: {{ livros_disponiveis }}</p>
+    <h1>Sobre a Biblioteca</h1>
 
-    <a href="{% url 'listar_livros' %}">Voltar para a lista de livros</a>
+    <div class="estatisticas">
+
+        <div class="estatistica">
+            <h2>{{ total_livros }}</h2>
+            <p>Total de livros</p>
+        </div>
+
+        <div class="estatistica">
+            <h2>{{ livros_disponiveis }}</h2>
+            <p>Livros disponíveis</p>
+        </div>
+
+    </div>
+
+    <a class="voltar" href="{% url 'listar_livros' %}">
+        Voltar para a lista de livros
+    </a>
+
 </div>
+
 {% endblock %}

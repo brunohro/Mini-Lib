@@ -1,21 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confirmar exclusão</title>
-</head>
-<body>
+
+{% extends 'base.html' %}
+
+{% block styles %}
+<style>
+    .exclusao-container {
+        max-width: 500px;
+        margin: 60px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .exclusao-container h2 {
+        color: #dc2626;
+        margin-bottom: 20px;
+    }
+
+    .exclusao-container p {
+        color: #444;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .botoes {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .botao-excluir {
+        padding: 11px 18px;
+        background: #dc2626;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .botao-excluir:hover {
+        background: #b91c1c;
+    }
+
+    .botao-cancelar {
+        padding: 11px 18px;
+        background: #e5e7eb;
+        color: #333;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .botao-cancelar:hover {
+        background: #d1d5db;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="exclusao-container">
+
     <h2>Confirmar exclusão</h2>
-    <p>Tem certeza de que deseja excluir o livro <strong>{{ livro.titulo }}</strong>?</p>
 
-<form method="POST">
-    {% csrf_token %}
-    <button type="submit">Confirmar exclusão</button>
-    <a href="{% url 'listar_livros' %}">Cancelar</a>
-</form>
+    <p>
+        Tem certeza de que deseja excluir o livro
+        <strong>{{ livro.titulo }}</strong>?
+    </p>
 
-</body>
-</html>
- 
- 
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="botoes">
+            <button type="submit" class="botao-excluir">
+                Confirmar exclusão
+            </button>
+
+            <a class="botao-cancelar" href="{% url 'listar_livros' %}">
+                Cancelar
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

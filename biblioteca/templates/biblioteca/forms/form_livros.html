@@ -1,21 +1,107 @@
+
 {% extends 'base.html' %}
 
+{% block styles %}
+<style>
+    .container {
+        max-width: 550px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .container h1 {
+        text-align: center;
+        color: #2563eb;
+        margin-bottom: 25px;
+    }
+
+    .container form p {
+        margin-bottom: 18px;
+    }
+
+    .container label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .container input,
+    .container select,
+    .container textarea {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #d1d5db;
+        border-radius: 7px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    .container input:focus,
+    .container select:focus,
+    .container textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+    }
+
+    .container button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .container button:hover {
+        background: #1d4ed8;
+    }
+
+    .container .voltar {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .container .voltar:hover {
+        text-decoration: underline;
+    }
+
+    .container ul.errorlist {
+        color: #dc2626;
+        font-size: 13px;
+        padding-left: 20px;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-    <div class="container">
 
-        <h1>{{ titulo_pagina }}</h1>
+<div class="container">
 
-        <form method="post" enctype="multipart/form-data">
-            {% csrf_token %}
-            {{ form.as_p }}
+    <h1>{{ titulo_pagina }}</h1>
 
-            <button type="submit">{{ texto_botao }}</button>
-        </form>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
 
-        <a class="voltar" href="{% url 'listar_livros' %}">
-            Voltar para a lista de livros
-        </a>
+        <button type="submit">{{ texto_botao }}</button>
+    </form>
 
-    </div>
+    <a class="voltar" href="{% url 'listar_livros' %}">
+        Voltar para a lista de livros
+    </a>
+
+</div>
 
 {% endblock %}

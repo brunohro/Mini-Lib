@@ -1,19 +1,107 @@
+
 {% extends 'base.html' %}
+
+{% block styles %}
+<style>
+    .login-container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-container h2 {
+        text-align: center;
+        color: #2563eb;
+        margin-bottom: 25px;
+    }
+
+    .login-container form p {
+        margin-bottom: 18px;
+    }
+
+    .login-container label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .login-container input {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #d1d5db;
+        border-radius: 7px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    .login-container input:focus {
+        outline: none;
+        border-color: #2563eb;
+    }
+
+    .login-container button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .login-container button:hover {
+        background: #1d4ed8;
+    }
+
+    .login-container .cadastro-link {
+        text-align: center;
+        margin-top: 20px;
+        color: #555;
+    }
+
+    .login-container a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .login-container a:hover {
+        text-decoration: underline;
+    }
+
+    .login-container ul.errorlist {
+        color: #dc2626;
+        font-size: 13px;
+        padding-left: 20px;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
 
-<h2>Entrar</h2>
+<div class="login-container">
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
+    <h2>Entrar</h2>
 
-    <button type="submit">Entrar</button>
-</form>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
 
-<p>
-    Não possui conta?
-    <a href="{% url 'cadastro' %}">Cadastre-se</a>
-</p>
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p class="cadastro-link">
+        Não possui conta?
+        <a href="{% url 'cadastro' %}">Cadastre-se</a>
+    </p>
+
+</div>
 
 {% endblock %}
