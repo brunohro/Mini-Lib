@@ -23,6 +23,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-55rwv^6pol=3t40@p8s^8ei!^)isxmf83gcx3ho0$zt_6*_&z0'
 
 # SECURITY WARNING: don't run with debug turned on in production!
+
+LOGIN_REDIRECT_URL = 'listar_livros'
+LOGOUT_REDIRECT_URL = 'login'
+LOGIN_URL = 'login'
+
+
 DEBUG = True
 
 ALLOWED_HOSTS = []
