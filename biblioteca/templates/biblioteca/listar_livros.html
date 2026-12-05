@@ -1,93 +1,11 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Livros</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
 
-        h1 {
-            color: #333;
-        }
+{% extends 'base.html' %}
 
-        .Tabela-livro {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .Tabela-livro th,
-        .Tabela-livro td {
-            border: 1px solid #ccc;
-            padding: 10px;
-            text-align: left;
-        }
-
-        .Tabela-livro th {
-            background-color: #f2f2f2;
-        }
-
-        .Tabela-livro tr:hover {
-            background-color: #f9f9f9;
-        }
-
-        a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-                body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            margin: 30px;
-        }
-
-        h1 {
-            color: #333;
-        }
-
-        .autor {
-            display: block;
-            background: white;
-            padding: 12px;
-            margin-bottom: 8px;
-            border-radius: 5px;
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        .autor:hover {
-            background-color: #e8eefc;
-        }
-
-        .botao {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 15px;
-            background-color: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-
-        .botao:hover {
-            background-color: #1d4ed8;
-        }
-    </style>
-</head>
-<body>
+{% block content %}
 
     <h1>Listar Livros</h1>
 
     <a href="{% url 'sobre' %}">Sobre a Biblioteca</a>
-    <a href="{% url 'login' %}">Entrar</a>
 
     <table class="Tabela-livro">
 
@@ -102,28 +20,19 @@
         {% for livro in livros %}
 
         <tr>
-
-            <td>
-                {{ livro.titulo }}
-            </td>
+            <td>{{ livro.titulo }}</td>
 
             <td>
                 {% for autor in livro.autores.all %}
-
                     <a href="{% url 'autor' autor.id %}">
                         {{ autor.nome }}
                     </a>
 
-                    {% if not forloop.last %}
-                        ,
-                    {% endif %}
-
+                    {% if not forloop.last %}, {% endif %}
                 {% endfor %}
             </td>
 
-            <td>
-                {{ livro.ano_publicacao }}
-            </td>
+            <td>{{ livro.ano_publicacao }}</td>
 
             <td>
                 {% if livro.disponivel %}
@@ -142,21 +51,19 @@
         {% empty %}
 
         <tr>
-            <td colspan="4">
-                Nenhum livro cadastrado.
-            </td>
+            <td colspan="5">Nenhum livro cadastrado.</td>
         </tr>
 
         {% endfor %}
 
     </table>
+
     <a class="botao" href="{% url 'novo_livro' %}">
         Cadastrar Novo Livro
     </a>
 
-
-    <br>
     <h1>Lista de Autores</h1>
+
     {% for autor in autores %}
         <a class="autor" href="{% url 'autor' autor.id %}">
             {{ autor.nome }}
@@ -168,8 +75,5 @@
     <a class="botao" href="{% url 'cadastro_autor' %}">
         Cadastrar Novo Autor
     </a>
-    
 
-
-</body>
-</html>
+{% endblock %}

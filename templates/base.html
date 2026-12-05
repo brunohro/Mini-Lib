@@ -1,0 +1,202 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            background-color: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #2563eb;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #1f2937;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nome-usuario {
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .botao {
+            padding: 10px 17px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .botao-entrar {
+            color: #2563eb;
+            border: 1px solid #2563eb;
+            background-color: white;
+        }
+
+        .botao-entrar:hover {
+            background-color: #eff6ff;
+        }
+
+        .botao-cadastro {
+            color: white;
+            background-color: #2563eb;
+        }
+
+        .botao-cadastro:hover {
+            background-color: #1d4ed8;
+        }
+
+        .botao-sair {
+            border: none;
+            cursor: pointer;
+            color: white;
+            background-color: #ef4444;
+        }
+
+        .botao-sair:hover {
+            background-color: #dc2626;
+        }
+
+        .conteudo {
+            padding: 30px 5%;
+        }
+
+        .Tabela-livro {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .Tabela-livro th,
+    .Tabela-livro td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .Tabela-livro th {
+        background-color: #f2f2f2;
+    }
+
+    .Tabela-livro tr:hover {
+        background-color: #f9f9f9;
+    }
+
+    .autor {
+        display: block;
+        background: white;
+        padding: 12px;
+        margin-bottom: 8px;
+        border-radius: 5px;
+    }
+
+    .autor:hover {
+        background-color: #e8eefc;
+    }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 4%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .usuario {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .botao {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <a href="{% url 'listar_livros' %}" class="logo">
+            📚 <span>Biblioteca</span>
+        </a>
+
+        <div class="usuario">
+
+            {% if user.is_authenticated %}
+
+                <span class="nome-usuario">
+                    Olá, {{ user.username }}!
+                </span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="botao botao-sair">
+                        Sair
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="botao botao-entrar">
+                    Entrar
+                </a>
+
+                <a href="{% url 'cadastro' %}" class="botao botao-cadastro">
+                    Cadastre-se
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+    <main class="conteudo">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

@@ -1,11 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
    <h1>Sobre a Biblioteca</h1>
 
     <p>Total de livros: {{ total_livros }}</p>
@@ -13,5 +9,5 @@
     <p>Livros disponíveis: {{ livros_disponiveis }}</p>
 
     <a href="{% url 'listar_livros' %}">Voltar para a lista de livros</a>
-</body>
-</html>
+</div>
+{% endblock %}

@@ -1,60 +1,7 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ autor.nome }}</title>
+{% extends 'base.html' %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 700px;
-            margin: 40px auto;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-
-        .autor {
-            background-color: white;
-            padding: 25px;
-            border-radius: 8px;
-        }
-
-        h1 {
-            margin-top: 0;
-        }
-
-        h2 {
-            margin-top: 30px;
-        }
-
-        ul {
-            padding-left: 20px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .voltar {
-            display: inline-block;
-            margin-top: 20px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="autor">
-
+{% block content %}
+    <div>
         <h1>{{ autor.nome }}</h1>
 
         <p>
@@ -76,5 +23,4 @@
             Voltar para livros
         </a>
     </div>
-</body>
-</html>
+{% endblock %}
