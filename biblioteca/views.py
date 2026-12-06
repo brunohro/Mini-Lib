@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Livro, Autor
 from .forms import AutorForm, LivroForm
 from django.views.generic import (
@@ -8,7 +9,7 @@ from django.views.generic import (
 from django.urls import reverse_lazy, reverse
 
 #listar livros
-class LivroListView(ListView):
+class LivroListView(LoginRequiredMixin, ListView):
     model = Livro
     template_name = 'biblioteca/listar_livros.html'
     context_object_name = 'livros'
@@ -20,7 +21,7 @@ class LivroListView(ListView):
         return context
 
 #detalhes do autor
-class AutorDetailView(DetailView):
+class AutorDetailView(LoginRequiredMixin, DetailView):
     model = Autor
     template_name = 'biblioteca/autor.html'
     context_object_name = 'autor'
@@ -32,19 +33,23 @@ class AutorDetailView(DetailView):
         return context
 
 #cadastrar autor
-class AutorCreateView(CreateView):
+class AutorCreateView(LoginRequiredMixin, CreateView):
     model = Autor
     form_class = AutorForm
     template_name = 'biblioteca/cadastro_autor.html'
     success_url = reverse_lazy('listar_livros')
 
 #cadastrar livro
-class LivroCreateView(CreateView):
+class LivroCreateView(LoginRequiredMixin, CreateView):
     model = Livro
     form_class = LivroForm
     template_name = 'biblioteca/forms/form_livros.html'
     success_url = reverse_lazy('listar_livros')
 
+    def form_valid(self, form):
+        form.instance.registered_by = self.request.user
+        return super().form_valid(form)
+    
     def get_context_data(self, **kwargs):
         contexto = super().get_context_data(**kwargs)
         contexto['titulo_pagina'] = 'Novo livro'
@@ -59,13 +64,18 @@ class LivroCreateView(CreateView):
         return super().get_success_url()
 
 #editar livro
-class LivroUpdateView(UpdateView):
+class LivroUpdateView(LoginRequiredMixin, UpdateView):
     model = Livro
     form_class = LivroForm
     template_name = 'biblioteca/forms/form_livros.html'
     context_object_name = 'livro'
     pk_url_kwarg = 'livro_id'
     success_url = reverse_lazy('listar_livros')
+
+    def get_queryset(self):
+        return Livro.objects.filter(
+            registered_by=self.request.user
+        )
 
     def get_context_data(self, **kwargs):
         contexto = super().get_context_data(**kwargs)
@@ -81,15 +91,20 @@ class LivroUpdateView(UpdateView):
         return super().get_success_url()
 
 #deletar livro
-class LivroDeleteView(DeleteView):
+class LivroDeleteView(LoginRequiredMixin, DeleteView):
     model = Livro
     template_name = 'biblioteca/livro_confirm_delete.html'
     context_object_name = 'livro'
     pk_url_kwarg = 'livro_id'
     success_url = reverse_lazy('listar_livros')
 
+    def get_queryset(self):
+        return Livro.objects.filter(
+            registered_by=self.request.user
+        )
+
 #sobre 
-class SobreView(TemplateView):
+class SobreView(LoginRequiredMixin, TemplateView):
     template_name = 'biblioteca/sobre.html'
 
     def get_context_data(self, **kwargs):
