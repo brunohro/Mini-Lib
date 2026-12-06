@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 from django.core.validators import (FileExtensionValidator, MinLengthValidator, MinValueValidator, MaxValueValidator, RegexValidator)
 from django.utils import timezone
 from .validators import validar_tamanho_arquivo
@@ -76,6 +77,12 @@ class Livro(models.Model):
     )
 
     disponivel = models.BooleanField(default=True)
+    
+    registered_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='livros cadastrados'
+    )
 
     def __str__(self):
         return self.titulo
