@@ -81,7 +81,7 @@ class Livro(models.Model):
     registered_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name='livros cadastrados'
+        related_name='livros_cadastrados'
     )
 
     def __str__(self):

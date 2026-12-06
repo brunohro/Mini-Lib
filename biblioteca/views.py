@@ -46,6 +46,10 @@ class LivroCreateView(LoginRequiredMixin, CreateView):
     template_name = 'biblioteca/forms/form_livros.html'
     success_url = reverse_lazy('listar_livros')
 
+    def form_valid(self, form):
+        form.instance.registered_by = self.request.user
+        return super().form_valid(form)
+    
     def get_context_data(self, **kwargs):
         contexto = super().get_context_data(**kwargs)
         contexto['titulo_pagina'] = 'Novo livro'
@@ -68,6 +72,11 @@ class LivroUpdateView(LoginRequiredMixin, UpdateView):
     pk_url_kwarg = 'livro_id'
     success_url = reverse_lazy('listar_livros')
 
+    def get_queryset(self):
+        return Livro.objects.filter(
+            registered_by=self.request.user
+        )
+
     def get_context_data(self, **kwargs):
         contexto = super().get_context_data(**kwargs)
         contexto['titulo_pagina'] = 'Editar livro'
@@ -88,6 +97,11 @@ class LivroDeleteView(LoginRequiredMixin, DeleteView):
     context_object_name = 'livro'
     pk_url_kwarg = 'livro_id'
     success_url = reverse_lazy('listar_livros')
+
+    def get_queryset(self):
+        return Livro.objects.filter(
+            registered_by=self.request.user
+        )
 
 #sobre 
 class SobreView(LoginRequiredMixin, TemplateView):
